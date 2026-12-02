@@ -400,8 +400,12 @@ WordCraft's command line has one ready to use: an MCP server on stdio that joins
 a participant, so an AI assistant (Claude, Cursor…) edits it live beside the people in it.
 
 ```sh
-wordcraft-cli collab-mcp --relay wss://example.com/relay --token "$JOIN_TOKEN" --name "Assistant"
+wordcraft-cli collab-mcp --relay wss://example.com/relay --token "$JOIN_TOKEN" --name "Assistant" \
+  --automation-read-root /work/project --automation-write-root /work/project/out
 ```
+
+It starts only with both roots: the files it may read (pictures to insert) and the folder it may
+write to (exports), so an agent gets no other file on the computer.
 
 Issue its token like a person's (`issueToken(secret, { doc, sub, name, role })`); a `comment`
 role keeps it to comments, and a `suggest` role to tracked suggestions whatever its flags. Its edits arrive as tracked suggestions people accept or reject
