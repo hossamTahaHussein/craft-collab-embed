@@ -22,7 +22,14 @@ const filesDir = join(work, 'files');
 const relayDir = join(work, 'relay');
 const file = join(filesDir, `${DOC}.docx`);
 let server;
-let browser;
+// Each person has a browser of their own, as on their own computer. (With the craft framework, a third
+// software-rendered (SwiftShader) Craft Docs in one shared browser never starts; in browsers of their own all three do.)
+const browsers = [];
+const launch = async () => {
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  browsers.push(b);
+  return b;
+};
 const pages = [];
 
 function startServer() {
@@ -62,7 +69,7 @@ async function waitFor(fn, what, ms = 30_000) {
 }
 
 async function joinAs(name) {
-  const context = await browser.newContext({ viewport: { width: 1100, height: 700 } });
+  const context = await (await launch()).newContext({ viewport: { width: 1100, height: 700 } });
   const page = await context.newPage();
   page.on('pageerror', (e) => console.error(`[${name}] page error:`, e.message));
   await page.goto(`${BASE}/collab.html?doc=${DOC}&name=${name}`);
@@ -87,11 +94,10 @@ async function typeTogether(texts) {
 before(async () => {
   assert.ok(existsSync(join(EDITOR_DIR, 'index.html')), `no editor build at ${EDITOR_DIR}`);
   await startServer();
-  browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 });
 
 after(async () => {
-  await browser?.close();
+  await Promise.all(browsers.map((b) => b.close()));
   if (server && server.exitCode === null) await stopServer();
   if (process.env.KEEP) console.log(`kept ${work}`);
   else rmSync(work, { recursive: true, force: true });
