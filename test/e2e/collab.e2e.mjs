@@ -22,8 +22,9 @@ const filesDir = join(work, 'files');
 const relayDir = join(work, 'relay');
 const file = join(filesDir, `${DOC}.docx`);
 let server;
-// Each person has a browser of their own, as on their own computer. (With the craft framework, a third
-// software-rendered (SwiftShader) Craft Docs in one shared browser never starts; in browsers of their own all three do.)
+// Each person has a browser of their own, as on their own computer. In one shared software-rendered (SwiftShader)
+// Chromium, a third page's navigator.gpu.requestAdapter() never answers, so its editor waits on WebGPU and never
+// falls back to WebGL; the first two get no adapter at once and fall back.
 const browsers = [];
 const launch = async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
