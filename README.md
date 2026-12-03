@@ -4,7 +4,7 @@ Put a full Word-, Excel- or PowerPoint-style editor in any website, and let peop
 together. Users open, edit and save `.docx`, `.xlsx` and `.pptx` files in the page, several people
 (and AI agents) can edit one file at once, and your site decides where the files go.
 
-Version 2.0.0, by [Hossam Taha](https://hossamtaha.me).
+Version 2.1.0, by [Hossam Taha](https://hossamtaha.me).
 
 <img src="docs/images/coediting.png" alt="Three people in one document: Bob Diaz types with his name flag above his caret, Cara Ng has two words selected, and the header shows their avatars and All changes saved" width="100%">
 
