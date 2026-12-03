@@ -7,9 +7,9 @@
 //   editor-slides/   Craft Slides   craft-slides-web-<version>.zip
 //
 //   node scripts/fetch-editor.mjs                 # the version pinned in package.json ("craftVersion")
-//   node scripts/fetch-editor.mjs 2.0.0           # a specific release
+//   node scripts/fetch-editor.mjs 2.1.0           # a specific release
 //   node scripts/fetch-editor.mjs latest
-//   node scripts/fetch-editor.mjs 2.0.0 sheets    # one editor only (docs, sheets or slides)
+//   node scripts/fetch-editor.mjs 2.1.0 sheets    # one editor only (docs, sheets or slides)
 //
 // Needs Node 18+ and `unzip` on PATH.
 
